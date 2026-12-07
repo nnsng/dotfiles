@@ -3,6 +3,10 @@ source ~/.zsh_aliases
 
 export EDITOR=nvim
 
+# autocomplete
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
 # starship
 eval "$(starship init zsh)"
 
@@ -52,14 +56,7 @@ _fzf_comprun() {
   esac
 }
 
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/sangnguyen/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/sangnguyen/.lmstudio/bin"
+# End of LM Studio CLI section
 
-# Added by Antigravity
-export PATH="/Users/sangnguyen/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity IDE
-export PATH="/Users/sangnguyen/.antigravity-ide/antigravity-ide/bin:$PATH"
